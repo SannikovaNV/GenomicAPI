@@ -1,0 +1,26 @@
+GenomicAPI se ha creado con el fin de construir con FastAPI una base de datos manejada con postgreSQL. Se dedica a:
+
+GET /variants/{sample_id}        → devuelve variantes de una muestra
+POST /variants/filter             → filtra por gen, cromosoma, impacto
+GET /variants/stats/{sample_id}  → estadísticas de la muestra
+POST /upload/vcf                  → sube y parsea un VCF
+Para correr la API vamos a activar el entorno visrtual que hemos creado
+bash: activate /venv/bin/activate
+
+
+La base de datos se puede visualizar desde el VS code con la extension de PostgreSQL.
+Para crear la base de datos :
+sudo systemctl start postgresql
+sudo -u postgres psql -c "CREATE DATABASE genomicdb;"
+sudo -u postgres psql -c "CREATE USER genomicuser WITH PASSWORD 'genomic123';"
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE genomicdb TO genomicuser;"
+
+ A la hora de conectar la base de datos desde PostgreSQL(aparece en la columna de VS como un símbolo de elefante), se han ido rellenando estos datos de conexion:
+
+Host: localhost
+Port: 5432
+Database: genomicdb
+Username: genomicuser
+Password: genomic123
+SSL: disable
+Desde VS con el boton derecho se le puede dar y seleccionar
