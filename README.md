@@ -38,7 +38,7 @@ pip install -r requirements.txt
 
 # Set up PostgreSQL
 sudo -u postgres psql -c "CREATE DATABASE genomicdb;"
-sudo -u postgres psql -c "CREATE USER genomicuser WITH PASSWORD 'genomic123';"
+sudo -u postgres psql -c "CREATE USER genomicuser WITH PASSWORD 'XXXXXX';"
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE genomicdb TO genomicuser;"
 
 # Run the API
